@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Poule-Agent · marcelalexander.ai</title>
+<meta name="description" content="Ik weet weinig van voetbal. Mijn AI weet alles van de data. Samen staan we eerste — een live demo van wat een goed gebouwde AI-agent doet.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&f[]=jet-brains-mono@400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  header.hero{padding:150px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:36px}header.hero{padding:128px 0 32px}}
+  .status-chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid var(--green-soft);background:var(--green-soft);color:var(--green);font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;margin-bottom:26px}
+  .status-chip .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(54,210,126,.5)}70%{box-shadow:0 0 0 8px rgba(54,210,126,0)}100%{box-shadow:0 0 0 0 rgba(54,210,126,0)}}
+  h1.head{font-size:clamp(40px,6.4vw,72px)} h1.head .dim{color:var(--faint)}
+  .hero-sub{margin-top:22px;font-size:19px;color:var(--muted);max-width:52ch}
+  .hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+  .trust{margin-top:38px;display:flex;gap:26px;flex-wrap:wrap}
+  .trust .t{display:flex;flex-direction:column;gap:2px}.trust .t b{font-family:var(--display);font-size:26px}.trust .t span{font-size:13px;color:var(--faint)}
+  .terminal{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--surface),var(--bg-2));box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .term-bar .d{width:11px;height:11px;border-radius:50%;background:#2a323c}.term-bar .d.r{background:#ff5f56}.term-bar .d.y{background:#ffbd2e}.term-bar .d.g{background:#27c93f}
+  .term-bar .ttl{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--faint)}
+  .term-body{padding:18px;font-family:var(--mono);font-size:13.5px;line-height:1.95}
+  .term-body .ln{display:flex;gap:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term-body .pfx{color:var(--amber)}.term-body .ok{color:var(--green)}.term-body .warn{color:var(--red)}.term-body .mut{color:var(--faint)}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Hoofdnavigatie">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai<span style="color:var(--faint)">/poule</span></a>
+  <div class="navlinks">
+    <a href="index.html" aria-current="page">Overzicht</a>
+    <a href="stand.html">De Stand</a>
+    <a href="bracket.html">De Bracket</a>
+    <a href="systeem.html">Het Systeem</a>
+    <a href="data.html">De Data</a>
+    <a href="baat.html">Wie heeft baat</a>
+  </div>
+  <a class="btn" href="agent.html#werk">Werk met mij</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="rv in">
+      <span class="status-chip"><span class="pulse" aria-hidden="true"></span>LIVE · #1 van 13 in de poule</span>
+      <h1 class="head">Ik weet weinig<br>van voetbal.<br><span class="dim">De agent weet alles<br>van de data.</span></h1>
+      <p class="hero-sub">Samen staan we eerste. Deze site is een WK-poule — en tegelijk een live demo van wat een goed gebouwde AI-agent doet als je hem elke ochtend op de echte wereld loslaat.</p>
+      <div class="hero-cta">
+        <a class="btn" href="bracket.html">Bekijk de bracket-voorspelling
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn ghost" href="baat.html">Wie heeft er baat bij?</a>
+      </div>
+      <div class="trust">
+        <div class="t"><b class="green">#1</b><span>van 13 · ververst elke ochtend</span></div>
+        <div class="t"><b>07:00</b><span>agent draait dagelijks vanzelf</span></div>
+        <div class="t"><b class="accent">7</b><span>databronnen gecombineerd</span></div>
+      </div>
+    </div>
+    <div class="rv in terminal" role="img" aria-label="Voorbeeld van de dagelijkse agent-uitvoer in een terminalvenster">
+      <div class="term-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><span class="ttl">poule-agent · ochtendrun</span></div>
+      <div class="term-body">
+        <div class="ln"><span class="pfx">$</span><span>run wk-ochtendcheck --date 21-06</span></div>
+        <div class="ln mut">→ Scorito-stand ophalen…</div>
+        <div class="ln ok">✓ mmwwaa · #1 van 13 · 906 pnt</div>
+        <div class="ln ok">✓ Oranje 5–1 Zweden · NL 1e in groep F</div>
+        <div class="ln mut">→ bracket herrekenen uit standen…</div>
+        <div class="ln warn">! VS–Australië: 2 penalty's niet gegeven</div>
+        <div class="ln"><span class="pfx">»</span><span>pagina bijgewerkt <span class="cursor" aria-hidden="true"></span></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">De onderdelen</span>
+      <h2 class="sec">Eén agent. Zes invalshoeken.</h2>
+      <p>Elke pagina toont een ander stuk van wat het systeem doet — van de live stand tot de complete bracket-voorspelling en de vraag wie er eigenlijk baat heeft bij de uitslagen.</p>
+    </div>
+    <div class="cards cols-3">
+      <a class="card rv" href="stand.html">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V9M12 21V4M19 21v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>De Stand</h3><p>Live #1 in de poule, elke speeldag ververst met een verse screenshot — plus de stand in Oranje's groep.</p><div class="more">Bekijk →</div>
+      </a>
+      <a class="card rv" href="bracket.html">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h7v14H4M13 8h7M13 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>De Bracket</h3><p>De systeem-voorspelling van de hele knock-out — Ronde van 32 t/m finale, dagelijks herrekend uit de standen.</p><div class="more">Bekijk →</div>
+      </a>
+      <a class="card rv" href="systeem.html">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Het Systeem</h3><p>Geen onderbuik, maar verwachte waarde: de vier principes achter elke keuze in de poule.</p><div class="more">Bekijk →</div>
+      </a>
+      <a class="card rv" href="data.html">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>De Data</h3><p>Kampioenskansen volgens model én markt, plus elke bron die de agent voert — inclusief z'n blinde vlek.</p><div class="more">Bekijk →</div>
+      </a>
+      <a class="card rv" href="baat.html">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Wie heeft er baat bij?</h3><p>Incentive-analyse van de betwiste beslissingen — met verdenkingsmeter, en altijd het tegenargument erbij.</p><div class="more">Bekijk →</div>
+      </a>
+      <a class="card rv" href="agent.html">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a3 3 0 0 1 3 3v1h2a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2V5a3 3 0 0 1 3-3z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/></svg></div>
+        <h3>De Agent</h3><p>Hoe het elke ochtend vanzelf draait — en hoe ik precies dit voor jouw bedrijf bouw.</p><div class="more">Bekijk →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <span class="brand"><span class="dot" aria-hidden="true"></span>marcelalexander.ai</span>
+      <p style="margin-top:12px">AI-consultancy · agents die de echte wereld bijhouden. Gebouwd door Marcel Alexander Wiebenga.</p>
+    </div>
+    <div style="max-width:34ch">
+      <span class="tag">Eerlijk over de voorspellingen</span>
+      <p class="disc">Alle voorspellingen zijn die van het systeem — datagedreven, vooraf gelockt, en dagelijks herrekend. "Wie heeft er baat bij" is incentive-analyse, geen bewijs van matchfixing. Cijfers per 21 juni 2026.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14,rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
+</html>

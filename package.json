@@ -1,0 +1,12 @@
+{
+  "name": "wk-poule-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WK 2026 poule-cockpit — statische site, dagelijks ververst door een AI-agent.",
+  "scripts": {
+    "start": "serve -l ${PORT:-3000} ."
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}

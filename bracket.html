@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Bracket · De Poule-Agent</title>
+<meta name="description" content="De systeem-voorspelling van de hele WK 2026 knock-out met doorgangskansen per duel, dagelijks herrekend.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&f[]=jet-brains-mono@400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+</head>
+<body>
+
+<nav aria-label="Hoofdnavigatie">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai<span style="color:var(--faint)">/poule</span></a>
+  <div class="navlinks">
+    <a href="index.html">Overzicht</a>
+    <a href="stand.html">De Stand</a>
+    <a href="bracket.html" aria-current="page">De Bracket</a>
+    <a href="systeem.html">Het Systeem</a>
+    <a href="data.html">De Data</a>
+    <a href="baat.html">Wie heeft baat</a>
+  </div>
+  <a class="btn" href="agent.html#werk">Werk met mij</a>
+</nav>
+
+<div class="wrap page-head">
+  <span class="tag">De Bracket · systeem-voorspelling</span>
+  <h1>De agent vult de hele knock-out in — met kansen.</h1>
+  <p>Op basis van de groepstanden projecteert het systeem de complete Ronde van 32 t/m de finale, inclusief de 8 beste nummers 3. Achter elk land staat de <span class="accent">doorgangskans</span>: de kans dat dát team dit duel overleeft. Elke ochtend herrekend. Hover voor de onderbouwing. Dit is de voorspelling van het systeem, niet van Marcel.</p>
+</div>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="legend-bar">
+      <span><i class="win"></i>Systeem tipt door</span>
+      <span><i class="nl"></i>Oranje</span>
+      <span><i class="adv"></i>Uitgeschakeld (projectie)</span>
+      <span style="color:var(--faint)">% = doorgangskans (Opta Power Rankings + markt) · hover = waarom</span>
+    </div>
+
+    <div id="rounds"></div>
+
+    <div class="card rv" style="margin-top:28px">
+      <h3 style="margin-bottom:10px">Hoe het systeem dit invult</h3>
+      <p style="font-size:15px;color:var(--muted)">De agent leest de 12 groepstanden uit de openfootball-feed, projecteert per groep de eindstand, en rangschikt alle nummers 3 op punten → fairplay → FIFA-ranking om de <strong>8 beste</strong> te bepalen. Die worden volgens het vaste FIFA-schema gekoppeld aan de groepswinnaars van A, B, D, E, G, I, K en L. De <strong>doorgangskansen</strong> komen uit de Opta Power Rankings gecombineerd met de wedmarkt; per duel sommeren ze tot 100%. Daarna rolt het systeem de winnaars door tot de finale, en herrekent het de hele bracket elke ochtend.</p>
+      <p class="note" id="bstatus"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai</a>
+      <p style="margin-top:12px">De voorspelling is die van het systeem — datagedreven en dagelijks herrekend.</p>
+    </div>
+    <div style="max-width:34ch">
+      <span class="tag">Bronnen</span>
+      <p class="disc">Uitslagen/fixtures: openfootball-feed. Doorgangskansen: Opta-supercomputer (Power Rankings + markt). R32-paringen & best-3-regels: FIFA-reglement / Wikipedia.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var D = (window.WKDATA && window.WKDATA.bracket) || {rounds:[]};
+  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+
+  function team(t, forceAdv){
+    var win = t.win && !forceAdv;
+    var cls = 'team ' + (win?'win':'adv') + (t.nl?' nl':'');
+    var tip = t.tip ? ' data-tip="'+esc(t.tip)+'"' : '';
+    return '<div class="'+cls+'"'+tip+'><span class="seedlbl">'+esc(t.seed||'')+'</span><span class="tn">'+esc(t.nm)+'</span><span class="prob">'+esc(t.prob)+'%</span></div>';
+  }
+
+  var html = '';
+  (D.rounds||[]).forEach(function(rd){
+    html += '<div class="round '+(rd.cls||'')+' rv"><div class="round-h"><h3>'+esc(rd.name)+'</h3><span class="when">'+esc(rd.when)+'</span>'+(rd.meta?'<span class="meta">'+esc(rd.meta)+'</span>':'')+'</div><div class="ties">';
+    rd.ties.forEach(function(ti){
+      // teken: het team met win:true is de doorgaande; de andere krijgt adv
+      var aWin = !!ti.a.win, bWin = !!ti.b.win;
+      html += '<div class="tie"><span class="mno">'+esc(ti.mno)+'</span>'
+            + team(ti.a, !aWin) + team(ti.b, !bWin) + '</div>';
+    });
+    html += '</div></div>';
+  });
+
+  // finale
+  if(D.final){
+    var f = D.final;
+    html += '<div class="round rv"><div class="round-h"><h3>Finale</h3><span class="when">'+esc(f.when)+'</span></div>'
+          + '<div class="finalbox"><span class="tag">Systeem-voorspelling · winkans</span>'
+          + '<div style="font-size:18px;color:var(--muted);margin-top:8px">'+esc(f.a.nm)+' <span class="accent">'+esc(f.a.prob)+'%</span> <span style="color:var(--faint)">vs</span> '+esc(f.b.nm)+' <span style="color:var(--faint)">'+esc(f.b.prob)+'%</span></div>'
+          + '<div class="champ">'+esc(f.champ)+'</div>'
+          + (f.note?'<p class="note">'+esc(f.note)+'</p>':'') + '</div></div>';
+  }
+  document.getElementById('rounds').innerHTML = html;
+  if(D.status) document.getElementById('bstatus').innerHTML = D.status;
+
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

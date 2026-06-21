@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het Systeem · De Poule-Agent</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&f[]=jet-brains-mono@400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Hoofdnavigatie">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai<span style="color:var(--faint)">/poule</span></a>
+  <div class="navlinks">
+    <a href="index.html">Overzicht</a><a href="stand.html">De Stand</a><a href="bracket.html">De Bracket</a><a href="systeem.html" aria-current="page">Het Systeem</a><a href="data.html">De Data</a><a href="baat.html">Wie heeft baat</a>
+  </div>
+  <a class="btn" href="agent.html#werk">Werk met mij</a>
+</nav>
+
+<div class="wrap page-head">
+  <span class="tag">Het Systeem</span>
+  <h1>Geen onderbuik. Verwachte waarde.</h1>
+  <p>Elke keuze in de poule volgt uit puntenlogica en data — niet uit "ik heb een goed gevoel bij Brazilië". Vier principes sturen alles, en ze stonden vóór de aftrap vast.</p>
+</div>
+
+<section style="padding-top:8px">
+  <div class="wrap cards cols-3">
+    <div class="card rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Favoriet als kampioen</h3><p>In een kleine poule is de topfavoriet wiskundig de hoogste verwachte waarde. Geen longshots. Pick: <span class="accent">Frankrijk</span> — inmiddels marktfavoriet.</p></div>
+    <div class="card rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Durf exact te zijn</h3><p>Een exacte uitslag levert 1,5× zoveel op als alleen de toto. Dus geen veilige 1–0's overal, maar gedurfde scores waar de data het toelaat.</p></div>
+    <div class="card rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.8 5.7 21l2.3-7.1-6-4.5h7.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><h3>De multiplier-pick</h3><p>Een verdediger die scoort = 4× de punten van een spits. <span class="accent">Van Dijk</span> als topscorer: laag risico, hoog plafond bij een diepe Oranje-run.</p></div>
+    <div class="card rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></div><h3>Fitheid weegt mee</h3><p>Blessures, minuten, herstel, reizen en hitte in de Amerikaanse stadions. Er bestaat een datamodel voor fitheid — en dat hoort in de voorspelling.</p></div>
+    <div class="card rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Standen boven scores</h3><p>De groepsstand goed hebben weegt het zwaarst. Elke losse score is daarom consistent met één logische eindstand — niet willekeurig.</p></div>
+    <div class="card rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Vooraf gelockt</h3><p>Alle voorspellingen stonden vast vóór de aftrap. Geen wijsheid achteraf. Wat je ziet, is voorspeld — en het staat eerste.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai</a><p style="margin-top:12px">Strategie van Marcel, uitvoering door de agent.</p></div>
+    <div style="max-width:34ch"><span class="tag">Logica</span><p class="disc">Puntenstructuur Scorito/Jumbo-poule. Strategie geijkt op verwachte waarde in een kleine poule.</p></div>
+  </div>
+</footer>
+<script>(function(){var e=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){e.forEach(function(x){x.classList.add('in')});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});e.forEach(function(x){io.observe(x)})})();</script>
+</body>
+</html>

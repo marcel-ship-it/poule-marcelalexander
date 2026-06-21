@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Stand · De Poule-Agent</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&f[]=jet-brains-mono@400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<style>
+  .board-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:800px){.board-grid{grid-template-columns:1fr}}
+  .placeholder{display:flex;align-items:center;gap:14px;padding:22px 20px;border:1px dashed var(--line-strong);border-radius:12px;margin:18px 20px;color:var(--faint);font-size:14px}
+  .shot{display:block;width:calc(100% - 40px);margin:18px 20px;border-radius:10px;border:1px solid var(--line)}
+  .stamp{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:22px}
+  .stamp .pulse{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:980px){.groups{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.groups{grid-template-columns:1fr}}
+  .grp{border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden}
+  .grp .gh{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-bottom:1px solid var(--line)}
+  .grp .gh .gl{font-family:var(--display);font-weight:700;font-size:15px}
+  .grp .gh .gs{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+  .grp table{width:100%;border-collapse:collapse;font-size:13px}
+  .grp td{padding:7px 13px;border-bottom:1px solid rgba(255,255,255,.05)}
+  .grp tr:last-child td{border-bottom:none}
+  .grp .p{width:14px;color:var(--faint);font-family:var(--mono);font-size:11px}
+  .grp .t{font-weight:500}
+  .grp .pt{text-align:right;font-family:var(--mono);color:var(--muted);width:30px}
+  .grp tr.q .t{color:var(--green);font-weight:700} .grp tr.q .p{color:var(--green)}
+  .grp tr.out .t{color:var(--faint);text-decoration:line-through}
+  .grp tr.lead .t{color:var(--amber);font-weight:700} .grp tr.lead .p{color:var(--amber)}
+  .fixtures{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:6px 0}
+  .fx{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:14px}
+  .fx:last-child{border-bottom:none}
+  .fx .tm{font-family:var(--mono);font-size:12.5px;color:var(--amber);width:96px;flex:none}
+  .fx .mt{flex:1} .fx .nlt{font-family:var(--mono);font-size:11px;color:var(--faint)}
+</style>
+</head>
+<body>
+<nav aria-label="Hoofdnavigatie">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai<span style="color:var(--faint)">/poule</span></a>
+  <div class="navlinks">
+    <a href="index.html">Overzicht</a><a href="stand.html" aria-current="page">De Stand</a><a href="bracket.html">De Bracket</a><a href="systeem.html">Het Systeem</a><a href="data.html">De Data</a><a href="baat.html">Wie heeft baat</a>
+  </div>
+  <a class="btn" href="agent.html#werk">Werk met mij</a>
+</nav>
+
+<div class="wrap page-head">
+  <span class="tag">De Stand · live</span>
+  <h1>De stand — van de poule tot het hele toernooi.</h1>
+  <p>Jouw plek in de poule, plus de echte stand van alle 12 groepen. De agent werkt dit elke ochtend bij vanaf de officiële uitslagen — standen, kansen en bracket schuiven mee op het laatste nieuws.</p>
+</div>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <span class="stamp" id="stamp"><span class="pulse" aria-hidden="true"></span></span>
+    <div class="board-grid">
+      <div class="panel rv" id="poulePanel"></div>
+      <div class="panel rv" id="fixturesPanel"></div>
+    </div>
+
+    <div class="sec-head rv" style="margin:40px 0 20px">
+      <span class="tag" style="display:block;margin-bottom:12px">Alle groepen</span>
+      <h2 class="sec" style="font-size:clamp(24px,3.6vw,34px)">Het hele toernooi in één oogopslag</h2>
+    </div>
+    <div class="groups rv" id="groups"></div>
+
+    <div class="card rv" style="margin-top:24px">
+      <h3 style="margin-bottom:8px">Waarom Oranje ertoe doet</h3>
+      <p style="font-size:15px;color:var(--muted)">Niet uit fandom alleen: een diepe Oranje-run verhoogt direct de waarde van de Van Dijk-topscorerpick (4× multiplier) en groepswinst levert een gunstiger knock-outpad op. De agent volgt elke opstelling, blessure en uitslag van Oranje apart.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai</a><p style="margin-top:12px">Standen, kansen en bracket — elke ochtend bijgewerkt door de agent.</p></div>
+    <div style="max-width:34ch"><span class="tag">Bronnen</span><p class="disc">Uitslagen via de openfootball-feed, zelf tot standen verwerkt; Scorito.com voor de poulestand. Tijden in NL-tijd.</p></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var D = window.WKDATA || {};
+  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+
+  document.getElementById('stamp').innerHTML =
+    '<span class="pulse" aria-hidden="true"></span>Stand per ' + esc(D.updated||'') + ' · agent ververst dagelijks · tijden in ' + esc(D.tz||'NL-tijd');
+
+  // poule
+  var p = D.poule || {rows:[]};
+  var ph = '<div class="ph"><span class="tag">'+esc(p.name||'Poule')+' · '+esc(p.deelnemers||'')+' deelnemers</span><span class="tag green">▲ #1</span></div>';
+  p.rows.forEach(function(r){
+    ph += '<div class="row'+(r.me?' me lead':'')+'"><span class="pos">'+r.pos+'</span><span class="nm">'+esc(r.nm)+(r.me?' <span class="tag" style="font-size:10px">jij</span>':'')+'</span><span class="pts">'+esc(r.pts)+'</span></div>';
+  });
+  ph += p.screenshot
+    ? '<img class="shot" src="'+esc(p.screenshot)+'" alt="Verse Scorito-poulestand">'
+    : '<div class="placeholder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6"/></svg>Verse screenshot per speeldag komt hier (agent haalt \'m automatisch op)</div>';
+  document.getElementById('poulePanel').innerHTML = ph;
+
+  // fixtures
+  var fx = '<div class="ph"><span class="tag">Eerstvolgende voor jou</span><span class="tag">NL-tijd</span></div><div class="fixtures" style="margin:0;border:none">';
+  (D.fixtures||[]).forEach(function(f){
+    fx += '<div class="fx"><span class="tm">'+esc(f.date)+'</span><span class="mt">'+esc(f.match)+(f.note?' <span style="color:var(--faint)">('+esc(f.note)+')</span>':'')+'</span><span class="nlt">'+esc(f.nl||'')+'</span></div>';
+  });
+  fx += '</div>';
+  document.getElementById('fixturesPanel').innerHTML = fx;
+
+  // groups
+  var g = '';
+  (D.groups||[]).forEach(function(gr){
+    g += '<div class="grp"><div class="gh"><span class="gl">Groep '+esc(gr.letter)+'</span><span class="gs">'+esc(gr.played)+' gesp. · '+esc(gr.status)+'</span></div><table>';
+    gr.teams.forEach(function(t){
+      var cls = t.mark==='q'?'q lead':(t.mark==='out'?'out':(t.mark==='lead'?'lead':''));
+      var mk = t.mark==='q'?' ✓':'';
+      g += '<tr'+(cls?' class="'+cls+'"':'')+'><td class="p">'+t.pos+'</td><td class="t">'+esc(t.nm)+mk+'</td><td class="pt">'+esc(t.pts)+'</td></tr>';
+    });
+    g += '</table></div>';
+  });
+  document.getElementById('groups').innerHTML = g;
+
+  // reveal
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

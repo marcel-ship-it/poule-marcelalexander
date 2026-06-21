@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Data · De Poule-Agent</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&f[]=jet-brains-mono@400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .data-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+  @media(max-width:900px){.data-grid{grid-template-columns:1fr}}
+  .bars{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:24px}
+  .barrow{margin:0 0 16px}.barrow:last-child{margin-bottom:0}
+  .barrow .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+  .barrow .lbl .who{font-weight:500}.barrow .lbl .who.pick{color:var(--amber)}.barrow .lbl .who.nl{color:var(--green)}
+  .barrow .lbl .pctn{color:var(--faint);font-family:var(--mono);font-size:12px}
+  .track{height:9px;border-radius:6px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+  .fill{position:absolute;top:0;left:0;height:100%;border-radius:6px}
+  .fill.opta{background:rgba(243,245,248,.30)}.fill.markt{background:var(--amber);opacity:.95}
+  .two{display:grid;gap:5px}
+  .legend{display:flex;gap:18px;font-size:12.5px;color:var(--faint);font-family:var(--mono)}
+  .legend i{display:inline-block;width:11px;height:8px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .legend i.o{background:rgba(243,245,248,.30)}.legend i.m{background:var(--amber)}
+  table.src{width:100%;border-collapse:collapse;font-size:14px}
+  table.src th,table.src td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.src th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:400}
+  table.src td .mut{color:var(--faint);font-size:12.5px}
+</style>
+</head>
+<body>
+<nav aria-label="Hoofdnavigatie">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai<span style="color:var(--faint)">/poule</span></a>
+  <div class="navlinks">
+    <a href="index.html">Overzicht</a><a href="stand.html">De Stand</a><a href="bracket.html">De Bracket</a><a href="systeem.html">Het Systeem</a><a href="data.html" aria-current="page">De Data</a><a href="baat.html">Wie heeft baat</a>
+  </div>
+  <a class="btn" href="agent.html#werk">Werk met mij</a>
+</nav>
+
+<div class="wrap page-head">
+  <span class="tag">De Data</span>
+  <h1>Wat de modellen denken — en wat ze níét weten.</h1>
+  <p>De kracht zit niet in één bron, maar in het combineren. Hieronder de kampioenskansen volgens het model náást de markt, plus elke bron die de agent voert — inclusief z'n blinde vlek.</p>
+</div>
+
+<section style="padding-top:8px">
+  <div class="wrap data-grid">
+    <div class="bars rv" aria-label="Kampioenskans volgens Opta-model versus wedmarkt">
+      <div class="legend" style="margin-bottom:18px"><span><i class="o"></i>Opta-model</span><span><i class="m"></i>Wedmarkt · 21 jun</span></div>
+      <div class="barrow"><div class="lbl"><span class="who pick">Frankrijk · jouw pick</span><span class="pctn">13% → 20%</span></div><div class="two"><div class="track"><span class="fill opta" style="width:59%"></span></div><div class="track"><span class="fill markt" style="width:93%"></span></div></div></div>
+      <div class="barrow"><div class="lbl"><span class="who">Spanje</span><span class="pctn">16% → 15%</span></div><div class="two"><div class="track"><span class="fill opta" style="width:73%"></span></div><div class="track"><span class="fill markt" style="width:70%"></span></div></div></div>
+      <div class="barrow"><div class="lbl"><span class="who">Engeland</span><span class="pctn">11% → 14%</span></div><div class="two"><div class="track"><span class="fill opta" style="width:51%"></span></div><div class="track"><span class="fill markt" style="width:65%"></span></div></div></div>
+      <div class="barrow"><div class="lbl"><span class="who">Argentinië</span><span class="pctn">10% → 12%</span></div><div class="two"><div class="track"><span class="fill opta" style="width:47%"></span></div><div class="track"><span class="fill markt" style="width:54%"></span></div></div></div>
+      <div class="barrow"><div class="lbl"><span class="who nl">Nederland</span><span class="pctn">4% → opwaarts</span></div><div class="two"><div class="track"><span class="fill opta" style="width:16%"></span></div><div class="track"><span class="fill markt" style="width:22%;background:var(--green)"></span></div></div></div>
+    </div>
+    <div class="rv">
+      <table class="src">
+        <thead><tr><th>Bron</th><th>Wat het toont</th></tr></thead>
+        <tbody>
+          <tr><td><b>Opta-supercomputer</b></td><td>Kampioenskans uit 25.000 simulaties <span class="mut">— reageert traag op vorm</span></td></tr>
+          <tr><td><b>Wedmarkten</b></td><td>"Wisdom of money", reageert het snelst <span class="mut">— bevat sentiment</span></td></tr>
+          <tr><td><b>Blessure-tracker</b></td><td>Beschikbaarheid &amp; twijfelgevallen <span class="mut">— opstelling pas vlak voor aftrap</span></td></tr>
+          <tr><td><b>Fitheids-/load-data</b></td><td>Minuten, herstel, reizen, hitte <span class="mut">— de differentiërende laag</span></td></tr>
+          <tr><td><b>Live standen</b></td><td>Uitslagen &amp; doelpuntenmakers <span class="mut">— feiten, geen duiding</span></td></tr>
+          <tr><td><b>Webresearch (24u)</b></td><td>Opstellingen, schorsingen, kamponrust <span class="mut">— ruis filteren is de kunst</span></td></tr>
+          <tr><td><b>Controverse-tracker</b></td><td>Discutabele beslissingen <span class="mut">— subjectief, dus mét tegenargument</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>marcelalexander.ai</a><p style="margin-top:12px">Geen enkele bron is de waarheid. De kracht zit in het combineren.</p></div>
+    <div style="max-width:34ch"><span class="tag">Bronnen</span><p class="disc">Opta Analyst (supercomputer), FanDuel/FOX (odds). Cijfers per 21 juni 2026.</p></div>
+  </div>
+</footer>
+<script>(function(){var e=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){e.forEach(function(x){x.classList.add('in')});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});e.forEach(function(x){io.observe(x)})})();</script>
+</body>
+</html>
